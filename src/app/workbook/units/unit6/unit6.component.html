@@ -1,9 +1,17 @@
 <div class="container mt-4">
 
   <!-- BANDEAUX CONTEXTUELS -->
-  <div *ngIf="isStudent && currentStep === 0 && !showFinalMessage" class="alert bg-dark text-white p-4">
+  <!-- <div *ngIf="isStudent && currentStep === 0 && !showFinalMessage" class="alert bg-dark text-white p-4">
     Bienvenue dans l'évaluation « {{ label }} ».
+  </div> -->
+  <!-- BANDEAUX CONTEXTUELS -->
+  <div *ngIf="isStudent && currentStep === 0 && !showFinalMessage" class="alert bg-dark text-white p-4">
+    <div class="fw-bold mb-1">Bienvenue dans l'évaluation « {{ label }} ».</div>
+    <div class="small mb-0 opacity-75">
+      Installez-vous au calme et prévoyez un peu de temps pour aller au bout de cette série ({{ steps.length }} exercices chronométrés). Lisez bien chaque consigne et réalisez l'unité d'une traite jusqu'au message de fin.
+    </div>
   </div>
+  
   <div *ngIf="isNotAuthenticated" class="alert alert-warning">
     Authentification requise. <a [routerLink]="['/login']">Vous identifier</a>
   </div>
@@ -23,27 +31,31 @@
     <!-- EXERCICE 1 : INDUCTION (Suite numérique) -->
     <form class="mb-5" *ngIf="isReferentView || currentStep === 0" [formGroup]="formEx1" (ngSubmit)="submitEx1()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
-        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[0].category }}</span>
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[0].category
+          }}</span>
         <div class="d-flex gap-2 ms-md-auto">
           <span class="badge text-bg-warning">Exercice 1</span>
-          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{ steps[0].maxScore }} PNTS</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[0].maxScore }} PNTS</span>
           <span class="badge text-bg-dark text-white">{{ getCurrentScore(0) }} PNTS</span>
         </div>
       </div>
       <div class="alert bg-info instructions">
-        <h5 class="fw-bold mb-0">Compléter une suite logique</h5>
+        <h5 class="mb-0">Compléter la suite logique</h5>
       </div>
       <div class="mb-3">
         <p>Observez la progression suivante et sélectionnez le nombre qui complète logiquement la série :<br>
           <strong class="fs-5">2 — 4 — 6 — 8 — 10 — ?</strong>
         </p>
-        <div class="py-2" *ngFor="let option of ex1Options" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+        <div class="py-2" *ngFor="let option of ex1Options"
+          [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
           <label class="d-flex gap-2">
             <input type="radio" formControlName="answer" [value]="option.value"> {{ option.label }}
           </label>
         </div>
       </div>
-      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[0].duration }} secondes</div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[0].duration }}
+        secondes</div>
       <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
         aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" [style.width.%]="progress"></div>
@@ -53,32 +65,35 @@
     <hr *ngIf="isReferentView">
 
     <!-- EXERCICE 2 : INDUCTION (Suite symbolique / alternance avec icônes Bootstrap) -->
-<!-- EXERCICE 2 : INDUCTION (Suite symbolique / Version directe sans tableau TS) -->
+    <!-- EXERCICE 2 : INDUCTION (Suite symbolique / Version directe sans tableau TS) -->
     <form class="mb-5" *ngIf="isReferentView || currentStep === 1" [formGroup]="formEx2" (ngSubmit)="submitEx2()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
-        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[1].category }}</span>
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[1].category
+          }}</span>
         <div class="d-flex gap-2 ms-md-auto">
           <span class="badge text-bg-warning">Exercice 2</span>
-          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{ steps[1].maxScore }} PNTS</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[1].maxScore }} PNTS</span>
           <span class="badge text-bg-dark text-white">{{ getCurrentScore(1) }} PNTS</span>
         </div>
       </div>
       <div class="alert bg-info instructions">
-        <h5 class="fw-bold mb-0">Identifier la règle d'alternance</h5>
+        <h5 class="mb-0">Compléter la suite visuelle</h5>
       </div>
       <div class="mb-3">
-        <p>Une séquence visuelle suit un cycle régulier : 
-          <i class="bi bi-circle-fill text-secondary mx-1"></i> (Cercle) — 
-          <i class="bi bi-square-fill text-secondary mx-1"></i> (Carré) — 
-          <i class="bi bi-triangle-fill text-secondary mx-1"></i> (Triangle) — 
+        <p>
+          Observez la progression suivante et sélectionnez la forme qui complète logiquement la série :
+          <i class="bi bi-circle-fill text-secondary mx-1"></i> (Cercle) —
+          <i class="bi bi-square-fill text-secondary mx-1"></i> (Carré) —
+          <i class="bi bi-triangle-fill text-secondary mx-1"></i> (Triangle) —
           <i class="bi bi-circle-fill text-secondary mx-1"></i> (Cercle) — <strong>?</strong>.<br>
-          Quelle forme visuelle complète cette suite ?
         </p>
         <div class="row g-3 mt-2">
-          
+
           <!-- Choix 1 : Triangle -->
           <div class="col-6 col-sm-3">
-            <label class="card h-100 text-center p-3 cursor-pointer" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+            <label class="card h-100 text-center p-3 cursor-pointer"
+              [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
               <div class="fs-1 mb-2"><i class="bi bi-triangle-fill" aria-hidden="true"></i></div>
               <div class="d-flex justify-content-center align-items-center gap-2">
                 <input type="radio" formControlName="answer" value="triangle">
@@ -89,7 +104,8 @@
 
           <!-- Choix 2 : Carré -->
           <div class="col-6 col-sm-3">
-            <label class="card h-100 text-center p-3 cursor-pointer" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+            <label class="card h-100 text-center p-3 cursor-pointer"
+              [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
               <div class="fs-1 mb-2"><i class="bi bi-square-fill" aria-hidden="true"></i></div>
               <div class="d-flex justify-content-center align-items-center gap-2">
                 <input type="radio" formControlName="answer" value="square">
@@ -100,7 +116,8 @@
 
           <!-- Choix 3 : Cercle -->
           <div class="col-6 col-sm-3">
-            <label class="card h-100 text-center p-3 cursor-pointer" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+            <label class="card h-100 text-center p-3 cursor-pointer"
+              [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
               <div class="fs-1 mb-2"><i class="bi bi-circle-fill" aria-hidden="true"></i></div>
               <div class="d-flex justify-content-center align-items-center gap-2">
                 <input type="radio" formControlName="answer" value="circle">
@@ -111,7 +128,8 @@
 
           <!-- Choix 4 : Étoile -->
           <div class="col-6 col-sm-3">
-            <label class="card h-100 text-center p-3 cursor-pointer" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+            <label class="card h-100 text-center p-3 cursor-pointer"
+              [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
               <div class="fs-1 mb-2"><i class="bi bi-star-fill" aria-hidden="true"></i></div>
               <div class="d-flex justify-content-center align-items-center gap-2">
                 <input type="radio" formControlName="answer" value="star">
@@ -122,7 +140,8 @@
 
         </div>
       </div>
-      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[1].duration }} secondes</div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[1].duration }}
+        secondes</div>
       <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
         aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" [style.width.%]="progress"></div>
@@ -134,27 +153,33 @@
     <!-- EXERCICE 3 : DÉDUCTION (Syllogisme / Règle générale neutralisée) -->
     <form class="mb-5" *ngIf="isReferentView || currentStep === 2" [formGroup]="formEx3" (ngSubmit)="submitEx3()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
-        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[2].category }}</span>
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[2].category
+          }}</span>
         <div class="d-flex gap-2 ms-md-auto">
           <span class="badge text-bg-warning">Exercice 3</span>
-          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{ steps[2].maxScore }} PNTS</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[2].maxScore }} PNTS</span>
           <span class="badge text-bg-dark text-white">{{ getCurrentScore(2) }} PNTS</span>
         </div>
       </div>
       <div class="alert bg-info instructions">
-        <h5 class="fw-bold mb-0">Appliquer une règle générale</h5>
+        <h5 class="fw-bold mb-0">Déduire à partir d'une règle</h5>
       </div>
       <div class="mb-3">
-        <p>Règle : <em>« Tous les dossiers urgents portant une pastille rouge doivent être traités en priorité dans le service de gestion. »</em><br>
-          Vous recevez un nouveau dossier qui porte une pastille rouge. Peut-on affirmer avec certitude qu'il doit être traité en priorité ?
+        <p>Règle : <em>« Tous les dossiers urgents portant une pastille rouge doivent être traités en priorité.
+            »</em><br>
+          Vous recevez un nouveau dossier qui porte une pastille rouge. Peut-on affirmer avec certitude qu'il doit être
+          traité en priorité ?
         </p>
-        <div class="py-2" *ngFor="let option of ex3Options" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+        <div class="py-2" *ngFor="let option of ex3Options"
+          [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
           <label class="d-flex gap-2">
             <input type="radio" formControlName="answer" [value]="option.value"> {{ option.label }}
           </label>
         </div>
       </div>
-      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[2].duration }} secondes</div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[2].duration }}
+        secondes</div>
       <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
         aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" [style.width.%]="progress"></div>
@@ -166,27 +191,31 @@
     <!-- EXERCICE 4 : DÉDUCTION (Orientation / Déduction relative) -->
     <form class="mb-5" *ngIf="isReferentView || currentStep === 3" [formGroup]="formEx4" (ngSubmit)="submitEx4()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
-        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[3].category }}</span>
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[3].category
+          }}</span>
         <div class="d-flex gap-2 ms-md-auto">
           <span class="badge text-bg-warning">Exercice 4</span>
-          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{ steps[3].maxScore }} PNTS</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[3].maxScore }} PNTS</span>
           <span class="badge text-bg-dark text-white">{{ getCurrentScore(3) }} PNTS</span>
         </div>
       </div>
       <div class="alert bg-info instructions">
-        <h5 class="fw-bold mb-0">Déduire une position</h5>
+        <h5 class="fw-bold mb-0">Déduire une orientation</h5>
       </div>
       <div class="mb-3">
         <p>Vous avancez en direction de l'<strong>Est</strong>. Vous effectuez un quart de tour sur votre gauche.<br>
-          Dans quelle direction regardez-vous à présent ?
+          Dans quelle direction regardez-vous ?
         </p>
-        <div class="py-2" *ngFor="let option of ex4Options" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+        <div class="py-2" *ngFor="let option of ex4Options"
+          [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
           <label class="d-flex gap-2">
             <input type="radio" formControlName="answer" [value]="option.value"> {{ option.label }}
           </label>
         </div>
       </div>
-      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[3].duration }} secondes</div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[3].duration }}
+        secondes</div>
       <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
         aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" [style.width.%]="progress"></div>
@@ -196,7 +225,7 @@
     <hr *ngIf="isReferentView">
 
     <!-- EXERCICE 5 : VISUO-SPATIAL (Repérage sur grille / plan) -->
-    <form class="mb-5" *ngIf="isReferentView || currentStep === 4" [formGroup]="formEx5" (ngSubmit)="submitEx5()">
+    <!-- <form class="mb-5" *ngIf="isReferentView || currentStep === 4" [formGroup]="formEx5" (ngSubmit)="submitEx5()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
         <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[4].category }}</span>
         <div class="d-flex gap-2 ms-md-auto">
@@ -225,10 +254,10 @@
       </div>
       <button *ngIf="!isReferentView" type="submit" class="btn btn-success mt-3 d-print-none">Suivant</button>
     </form>
-    <hr *ngIf="isReferentView">
+    <hr *ngIf="isReferentView"> -->
 
     <!-- EXERCICE 6 : VISUO-SPATIAL (Rotation avec icônes Bootstrap) -->
-    <form class="mb-5" *ngIf="isReferentView || currentStep === 5" [formGroup]="formEx6" (ngSubmit)="submitEx6()">
+    <!-- <form class="mb-5" *ngIf="isReferentView || currentStep === 5" [formGroup]="formEx6" (ngSubmit)="submitEx6()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
         <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[5].category }}</span>
         <div class="d-flex gap-2 ms-md-auto">
@@ -263,23 +292,146 @@
       </div>
       <button *ngIf="!isReferentView" type="submit" class="btn btn-success mt-3 d-print-none">Suivant</button>
     </form>
+    <hr *ngIf="isReferentView"> -->
+
+    <!-- EXERCICE 5 : VISUO-SPATIAL (Repérage sur grille / plan) -->
+    <form class="mb-5" *ngIf="isReferentView || currentStep === 4" [formGroup]="formEx5" (ngSubmit)="submitEx5()">
+      <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[4].category
+          }}</span>
+        <div class="d-flex gap-2 ms-md-auto">
+          <span class="badge text-bg-warning">Exercice 5</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[4].maxScore }} PNTS</span>
+          <span class="badge text-bg-dark text-white">{{ getCurrentScore(4) }} PNTS</span>
+        </div>
+      </div>
+      <div class="alert bg-info instructions">
+        <h5 class="fw-bold mb-0">Se repérer sur un plan</h5>
+      </div>
+      <div class="mb-3">
+        <p>Sur un plan de travail de 9 cases (3 lignes et 3 colonnes), vous partez de la case en haut à gauche.
+          Déplacez-vous d'une case vers la droite, puis d'une case vers le bas.<br>
+          Quelle position occupez-vous ?
+        </p>
+
+        <!-- grille visuelle -->
+        <div class="my-3 d-inline-block" aria-hidden="true">
+          <div class="row g-1" style="width: 192px;">
+            <div class="col-4">
+              <div class="border border-dark rounded bg-light text-center py-2 fw-bold small">A</div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 text-muted small">&middot;</div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 text-muted small">&middot;</div>
+            </div>
+
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 text-muted small">&middot;</div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 text-muted small">B</div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 text-muted small">&middot;</div>
+            </div>
+
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 text-muted small">&middot;</div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 text-muted small">&middot;</div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary rounded bg-white text-center py-2 fw-bold small">C</div>
+            </div>
+          </div>
+          <div class="text-muted small mt-1">Plan 3&times;3 &mdash; rep&egrave;res A, B, C</div>
+        </div>
+
+        <div class="py-2" *ngFor="let option of ex5Options"
+          [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+          <label class="d-flex gap-2">
+            <input type="radio" formControlName="answer" [value]="option.value"> {{ option.label }}
+          </label>
+        </div>
+      </div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[4].duration }}
+        secondes</div>
+      <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
+        aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" [style.width.%]="progress"></div>
+      </div>
+      <button *ngIf="!isReferentView" type="submit" class="btn btn-success mt-3 d-print-none">Suivant</button>
+    </form>
     <hr *ngIf="isReferentView">
 
-    <!-- EXERCICE 7 : ALGORITHMIQUE (Ordonnancement procédural neutralisé) -->
+    <!-- EXERCICE 6 : VISUO-SPATIAL (Rotation avec icônes Bootstrap) -->
+    <form class="mb-5" *ngIf="isReferentView || currentStep === 5" [formGroup]="formEx6" (ngSubmit)="submitEx6()">
+      <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[5].category
+          }}</span>
+        <div class="d-flex gap-2 ms-md-auto">
+          <span class="badge text-bg-warning">Exercice 6</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[5].maxScore }} PNTS</span>
+          <span class="badge text-bg-dark text-white">{{ getCurrentScore(5) }} PNTS</span>
+        </div>
+      </div>
+      <div class="alert bg-info instructions">
+        <h5 class="fw-bold mb-0">Effectuer une rotation</h5>
+      </div>
+      <div class="mb-3">
+        <p>Appliquez une rotation d'un demi-tour (180°) à la clé de référence ci-dessous et sélectionnez la position
+          obtenue :</p>
+        <div class="mb-3 fs-1 text-primary">
+          <i class="bi bi-key-fill d-inline-block" aria-hidden="true"></i>
+        </div>
+        <div class="row g-3 mt-2">
+          <div class="col-6 col-sm-3" *ngFor="let option of ex6Options">
+            <label class="card h-100 text-center p-3 cursor-pointer"
+              [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+              <div class="fs-1 mb-2">
+                <i class="bi bi-key-fill d-inline-block" [style.transform]="option.rotation" aria-hidden="true"></i>
+              </div>
+              <div class="d-flex justify-content-center align-items-center gap-2">
+                <input type="radio" formControlName="answer" [value]="option.value">
+                <span>{{ option.label }}</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[5].duration }}
+        secondes</div>
+      <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
+        aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" [style.width.%]="progress"></div>
+      </div>
+      <button *ngIf="!isReferentView" type="submit" class="btn btn-success mt-3 d-print-none">Suivant</button>
+    </form>
+    <hr *ngIf="isReferentView">
+
+    <!-- EXERCICE 7 : ALGORITHMIQUE (Ordonnancement par contrainte) -->
     <form class="mb-5" *ngIf="isReferentView || currentStep === 6" [formGroup]="formEx7" (ngSubmit)="submitEx7()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
-        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[6].category }}</span>
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[6].category
+          }}</span>
         <div class="d-flex gap-2 ms-md-auto">
           <span class="badge text-bg-warning">Exercice 7</span>
-          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{ steps[6].maxScore }} PNTS</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[6].maxScore }} PNTS</span>
           <span class="badge text-bg-dark text-white">{{ getCurrentScore(6) }} PNTS</span>
         </div>
       </div>
       <div class="alert bg-info instructions">
-        <h5 class="fw-bold mb-0">Ordonner une procédure</h5>
+        <h5 class="fw-bold mb-0">Ordonner une suite d'actions</h5>
       </div>
       <div class="mb-3">
-        <p>Remettez dans l'ordre chronologique logique les étapes pour <strong>clôturer un dossier de travail ou une intervention</strong>. Utilisez les flèches.</p>
+        <p>Vous devez vous rendre à un rendez-vous important. Remettez dans l'ordre logique les étapes de préparation à
+          l'aide des flèches.</p>
         <div class="list-group">
           <div class="list-group-item d-flex align-items-center gap-2" *ngFor="let action of getOrder(); let i = index">
             <strong>{{ i + 1 }}.</strong><span class="flex-grow-1">{{ ex7Labels[action] }}</span>
@@ -294,7 +446,8 @@
           </div>
         </div>
       </div>
-      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[6].duration }} secondes</div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[6].duration }}
+        secondes</div>
       <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
         aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" [style.width.%]="progress"></div>
@@ -303,30 +456,35 @@
     </form>
     <hr *ngIf="isReferentView">
 
-    <!-- EXERCICE 8 : ALGORITHMIQUE (Arbre de décision / Condition neutralisée) -->
+    <!-- EXERCICE 8 : ALGORITHMIQUE (Règle conditionnelle) -->
     <form class="mb-5" *ngIf="isReferentView || currentStep === 7" [formGroup]="formEx8" (ngSubmit)="submitEx8()">
       <div class="title mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
-        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[7].category }}</span>
+        <span class="badge text-bg-dark text-white"><i class="bi bi-tag-fill me-2"></i>Catégorie : {{ steps[7].category
+          }}</span>
         <div class="d-flex gap-2 ms-md-auto">
           <span class="badge text-bg-warning">Exercice 8</span>
-          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{ steps[7].maxScore }} PNTS</span>
+          <span *ngIf="isReferentView" class="badge border border-secondary text-secondary d-print-none">Max {{
+            steps[7].maxScore }} PNTS</span>
           <span class="badge text-bg-dark text-white">{{ getCurrentScore(7) }} PNTS</span>
         </div>
       </div>
       <div class="alert bg-info instructions">
-        <h5 class="fw-bold mb-0">Appliquer une consigne conditionnelle</h5>
+        <h5 class="fw-bold mb-0">Appliquer une règle conditionnelle</h5>
       </div>
       <div class="mb-3">
-        <p>Consigne : <em>« Si un message d'erreur bloquant s'affiche sur votre poste informatique, arrêtez la saisie et prévenez immédiatement le support technique. Si l'alerte est un simple avertissement non bloquant, vous pouvez continuer votre travail. »</em><br>
-          Un message d'erreur bloquant vient de s'afficher sur votre écran. Quelle action devez-vous exécuter ?
+        <p>Règle : <em>« Une commande est expédiée le jour même uniquement si elle est validée avant 14 h
+            <strong>et</strong> que le paiement est confirmé. Sinon, elle part le lendemain. »</em><br>
+          Vous validez une commande à 11 h 30, mais le paiement est encore en attente. Quelle conclusion s'applique ?
         </p>
-        <div class="py-2" *ngFor="let option of ex8Options" [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
+        <div class="py-2" *ngFor="let option of ex8Options"
+          [ngClass]="{'opacity-50': isReferentView, 'pe-none': isReferentView}">
           <label class="d-flex gap-2">
             <input type="radio" formControlName="answer" [value]="option.value"> {{ option.label }}
           </label>
         </div>
       </div>
-      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[7].duration }} secondes</div>
+      <div *ngIf="!isReferentView" class="text-muted small mt-4 d-print-none">Temps donné : {{ steps[7].duration }}
+        secondes</div>
       <div *ngIf="!isReferentView" class="progress mb-4 d-print-none" role="progressbar"
         aria-label="Progression de l'exercice" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" [style.width.%]="progress"></div>
@@ -334,6 +492,7 @@
       <button *ngIf="!isReferentView" type="submit" class="btn btn-success mt-3 d-print-none">Suivant</button>
     </form>
     <hr *ngIf="isReferentView">
+
 
   </div>
 

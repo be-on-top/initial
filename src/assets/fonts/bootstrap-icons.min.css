@@ -49,6 +49,8 @@
 .bi-circle-fill::before { content: "\f287"; }
 .bi-star-fill::before { content: "\f586"; }
 
+.bi-key-fill::before { content: "\f44e"; }
+
 
 
 

@@ -18,11 +18,11 @@ export class Unit6Component implements OnInit, OnDestroy {
   label = this.config?.label || 'Raisonnement logique élémentaire';
   profile = this.config?.profile || 'Profil opérationnel';
   description = this.config?.description || 'Évaluer la logique pratique minimale pour comprendre des consignes et suivre un déroulé pédagogique.';
-  
+
   readonly categories = [
-    'Induction (Séries)', 
-    'Déduction (Syllogismes)', 
-    'Visuo-spatial', 
+    'Induction (Séries)',
+    'Déduction (Syllogismes)',
+    'Visuo-spatial',
     'Algorithmique (Procédural)'
   ];
 
@@ -38,13 +38,23 @@ export class Unit6Component implements OnInit, OnDestroy {
   ];
 
   // Options pour l'exercice 7 (Ordonnancement procédural)
-  readonly ex7Labels: Record<string, string> = {
-    checkDocs: 'Vérifier les documents de transport',
-    loadGoods: 'Charger et caler la marchandise',
-    signPaper: 'Faire signer le bon de livraison',
-    depart: 'Démarrer la tournée'
+  // readonly ex7Labels: Record<string, string> = {
+  //   checkDocs: 'Vérifier les documents de transport',
+  //   loadGoods: 'Charger et caler la marchandise',
+  //   signPaper: 'Faire signer le bon de livraison',
+  //   depart: 'Démarrer la tournée'
+  // };
+  // readonly correctEx7 = ['checkDocs', 'loadGoods', 'signPaper', 'depart'];
+
+  // --- EXERCICE 7 : ORDONNANCEMENT PAR CONTRAINTE ---
+  correctEx7 = ['checkDeadline', 'checkDuration', 'setDepartureTime', 'depart'];
+
+  ex7Labels: Record<string, string> = {
+    checkDeadline: "Vérifier l'heure limite d'arrivée",
+    checkDuration: "Estimer la durée du trajet et les aléas possibles",
+    setDepartureTime: "Fixer l'heure de départ avec une marge de sécurité",
+    depart: "Partir à l'heure fixée"
   };
-  readonly correctEx7 = ['checkDocs', 'loadGoods', 'signPaper', 'depart'];
 
   // Options des exercices à choix multiples (Radio / Select)
   readonly ex1Options = [
@@ -69,17 +79,18 @@ export class Unit6Component implements OnInit, OnDestroy {
   // ];
 
   readonly ex2Options = [
-  { value: 'triangle', label: 'Triangle', icon: 'bi-triangle-fill' },
-  { value: 'square', label: 'Carré', icon: 'bi-square-fill' },
-  { value: 'circle', label: 'Cercle', icon: 'bi-circle-fill' },
-  { value: 'star', label: 'Étoile', icon: 'bi-star-fill' }
-];
+    { value: 'triangle', label: 'Triangle', icon: 'bi-triangle-fill' },
+    { value: 'square', label: 'Carré', icon: 'bi-square-fill' },
+    { value: 'circle', label: 'Cercle', icon: 'bi-circle-fill' },
+    { value: 'star', label: 'Étoile', icon: 'bi-star-fill' }
+  ];
 
-readonly ex3Options = [
-  { value: 'true', label: "Oui, c'est tout à fait exact" },
-  { value: 'false', label: "Non, on ne peut pas l'affirmer" },
-  { value: 'maybe', label: "C'est possible mais rare" }
-];
+  readonly ex3Options = [
+    { value: 'true', label: "Oui, c'est tout à fait exact" },
+    { value: 'false', label: "Non, on ne peut pas l'affirmer" },
+    { value: 'maybe', label: "C'est possible mais rare" }
+  ];
+  readonly correctEx3 = 'false';
 
   readonly ex4Options = [
     { value: 'north', label: 'Nord' },
@@ -87,6 +98,7 @@ readonly ex3Options = [
     { value: 'east', label: 'Est' },
     { value: 'west', label: 'Ouest' }
   ];
+  readonly correctEx4 = 'north'; // à aligner sur la valeur exacte de l'option "Nord"
 
   readonly ex5Options = [
     { value: 'posA', label: 'Emplacement A (en haut à gauche)' },
@@ -94,6 +106,7 @@ readonly ex3Options = [
     { value: 'posC', label: 'Emplacement C (en bas à droite)' },
     { value: 'posD', label: 'Emplacement D (hors zone)' }
   ];
+  readonly correctEx5 = 'posB';
 
   // readonly ex6Options = [
   //   { value: 'shape1', label: 'Figure numéro 1' },
@@ -109,26 +122,40 @@ readonly ex3Options = [
     { value: 'shape4', label: 'Position 4', rotation: 'rotate(0deg)' }
   ];
 
+   readonly correctEx6 = 'shape3';
 
 
-  readonly ex8Options = [
-    { value: 'stop', label: "Je m'arrête immédiatement et j'alerte le responsable" },
-    { value: 'ignore', label: "Je continue, ce n'est qu'un faux contact" },
-    { value: 'finish', label: "Je termine ma course puis je regarde" },
-    { value: 'call', label: "J'appelle un collègue le soir" }
+  // --- EXERCICE 8 : RÈGLE CONDITIONNELLE (ET + PIÈGE D'INTUITION) ---
+
+  ex8Options = [
+    { value: 'today', label: "Elle part aujourd'hui car il n'est que 11 h 30" },
+    { value: 'tomorrow', label: "L'expédition est reportée au lendemain" },
+    { value: 'cancel', label: "La commande est annulée automatiquement" },
+    { value: 'call', label: "Il faut appeler le client pour repousser l'horaire" }
   ];
+
+  readonly correctEx8 = 'tomorrow';
+
+
+  // readonly ex8Options = [
+  //   { value: 'stop', label: "Je m'arrête immédiatement et j'alerte le responsable" },
+  //   { value: 'ignore', label: "Je continue, ce n'est qu'un faux contact" },
+  //   { value: 'finish', label: "Je termine ma course puis je regarde" },
+  //   { value: 'call', label: "J'appelle un collègue le soir" }
+  // ];
 
   readonly forms: FormGroup[] = [];
   formEx1!: FormGroup; formEx2!: FormGroup; formEx3!: FormGroup;
   formEx4!: FormGroup; formEx5!: FormGroup; formEx6!: FormGroup;
-  formEx7!: FormGroup; formEx8!: FormGroup;
+  formEx7!: FormGroup;
+  formEx8!: FormGroup;
 
   commentCtrl = new FormControl('');
   uid = ''; lastName = ''; firstName = ''; userRole: string | null = null;
-  unitData: any = {}; currentStep = 1; showFinalMessage = false;
+  unitData: any = {}; currentStep = 0; showFinalMessage = false;
   isReferentView = false; alreadySubmitted = false; progress = 0;
   aggregateState: Record<string, any> = {};
-  
+
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private timerId: ReturnType<typeof setTimeout> | null = null;
 
@@ -144,11 +171,16 @@ readonly ex3Options = [
     this.formEx4 = this.fb.group({ answer: [''] });
     this.formEx5 = this.fb.group({ answer: [''] });
     this.formEx6 = this.fb.group({ answer: [''] });
-    this.formEx7 = this.fb.group({ order: [['depart', 'loadGoods', 'checkDocs', 'signPaper']] }); // Désordonné initialement
+    this.formEx7 = this.fb.group({
+      order: this.fb.control<string[]>(
+        ['depart', 'checkDuration', 'setDepartureTime', 'checkDeadline'],
+        { nonNullable: true }
+      )
+    }); // Désordonné initialement
     this.formEx8 = this.fb.group({ answer: [''] });
 
     this.forms.push(
-      this.formEx1, this.formEx2, this.formEx3, this.formEx4, 
+      this.formEx1, this.formEx2, this.formEx3, this.formEx4,
       this.formEx5, this.formEx6, this.formEx7, this.formEx8
     );
   }
@@ -217,36 +249,72 @@ readonly ex3Options = [
     this.saveExercise(1, score);
   }
 
+  // submitEx3(): void {
+  //   const score = this.formEx3.value.answer === 'true' ? this.steps[2].maxScore : 0;
+  //   this.saveExercise(2, score);
+  // }
   submitEx3(): void {
-    const score = this.formEx3.value.answer === 'true' ? this.steps[2].maxScore : 0;
+    const score = this.formEx3.value.answer === this.correctEx3 ? this.steps[2].maxScore : 0;
     this.saveExercise(2, score);
   }
 
+  // submitEx4(): void {
+  //   const score = this.formEx4.value.answer === 'north' ? this.steps[3].maxScore : 0;
+  //   this.saveExercise(3, score);
+  // }
   submitEx4(): void {
-    const score = this.formEx4.value.answer === 'north' ? this.steps[3].maxScore : 0;
+    const score = this.formEx4.value.answer === this.correctEx4 ? this.steps[3].maxScore : 0;
     this.saveExercise(3, score);
   }
 
+  // submitEx5(): void {
+  //   const score = this.formEx5.value.answer === 'posB' ? this.steps[4].maxScore : 0;
+  //   this.saveExercise(4, score);
+  // }
   submitEx5(): void {
-    const score = this.formEx5.value.answer === 'posB' ? this.steps[4].maxScore : 0;
+    const score = this.formEx5.value.answer === this.correctEx5 ? this.steps[4].maxScore : 0;
     this.saveExercise(4, score);
   }
 
+  // submitEx6(): void {
+  //   const score = this.formEx6.value.answer === 'shape3' ? this.steps[5].maxScore : 0;
+  //   this.saveExercise(5, score);
+  // }
   submitEx6(): void {
-    const score = this.formEx6.value.answer === 'shape3' ? this.steps[5].maxScore : 0;
+    const score = this.formEx6.value.answer === this.correctEx6 ? this.steps[5].maxScore : 0;
     this.saveExercise(5, score);
   }
 
   submitEx7(): void {
-    const correctCount = this.countOrder(this.formEx7.value.order, this.correctEx7);
+    const currentOrder = (this.formEx7.controls['order'].value as string[]) ?? [];
+
+    const correctCount = this.countOrder(currentOrder, this.correctEx7);
     const score = (correctCount / this.correctEx7.length) * this.steps[6].maxScore;
     this.saveExercise(6, score);
   }
 
+  // submitEx8(): void {
+  //   if (this.alreadySubmitted || this.showFinalMessage || !this.isStudent) return;
+
+  //   const score = this.formEx8.value.answer === 'stop' ? this.steps[7].maxScore : 0;
+  //   this.saveExercise(7, score);
+
+  //   // Clôture et enregistrement global de l'unité 6
+  //   this.service.saveUnitResult(
+  //     this.uid,
+  //     'unit6',
+  //     this.aggregateState
+  //   ).catch(err => {
+  //     console.error("Erreur d'enregistrement de la synthèse :", err);
+  //     alert("Erreur lors de l'enregistrement des résultats.");
+  //   });
+  // }
+
   submitEx8(): void {
     if (this.alreadySubmitted || this.showFinalMessage || !this.isStudent) return;
 
-    const score = this.formEx8.value.answer === 'stop' ? this.steps[7].maxScore : 0;
+    // const score = this.formEx8.value.answer === 'tomorrow' ? this.steps[7].maxScore : 0;
+        const score = this.formEx8.value.answer === this.correctEx8 ? this.steps[7].maxScore : 0;
     this.saveExercise(7, score);
 
     // Clôture et enregistrement global de l'unité 6
@@ -260,12 +328,14 @@ readonly ex3Options = [
     });
   }
 
+
+
   submitCurrent(): void {
     if (this.alreadySubmitted || this.showFinalMessage || !this.isStudent) return;
     const handlers = [
-      () => this.submitEx1(), () => this.submitEx2(), 
+      () => this.submitEx1(), () => this.submitEx2(),
       () => this.submitEx3(), () => this.submitEx4(),
-      () => this.submitEx5(), () => this.submitEx6(), 
+      () => this.submitEx5(), () => this.submitEx6(),
       () => this.submitEx7(), () => this.submitEx8()
     ];
     handlers[this.currentStep]?.call(this);
@@ -294,9 +364,9 @@ readonly ex3Options = [
     this.alreadySubmitted = false; this.progress = 0;
     const total = this.steps[this.currentStep].duration;
     let elapsed = 0;
-    this.intervalId = setInterval(() => { 
-      elapsed++; 
-      this.progress = Math.min(100, (elapsed / total) * 100); 
+    this.intervalId = setInterval(() => {
+      elapsed++;
+      this.progress = Math.min(100, (elapsed / total) * 100);
     }, 1000);
     this.timerId = setTimeout(() => this.submitCurrent(), total * 1000);
   }
@@ -322,6 +392,39 @@ readonly ex3Options = [
   //   const timerAlreadyRunning = this.timerId !== null;
   //   this.currentStep = nextStep;
   //   this.showFinalMessage = false;
+  //   if (!sameStep || !timerAlreadyRunning) {
+  //     this.startTimer();
+  //   }
+  // }
+
+  // syncStep(): void {
+  //   let nextStep = 0;
+
+  //   while (
+  //     nextStep < this.steps.length &&
+  //     this.isSubmitted(this.steps[nextStep].id)
+  //   ) {
+  //     nextStep++;
+  //   }
+
+  //   if (nextStep === this.steps.length) {
+  //     this.currentStep = this.steps.length - 1;
+  //     this.showFinalMessage = true;
+  //     this.clearTimers();
+  //     return;
+  //   }
+
+  //   // SI le currentStep a été défini manuellement dans le code à une valeur 
+  //   // supérieure au nextStep de la base (pour tester le rendu visuel), on le respecte !
+  //   if (this.currentStep <= nextStep) {
+  //     this.currentStep = nextStep;
+  //   }
+
+  //   const sameStep = this.currentStep === nextStep;
+  //   const timerAlreadyRunning = this.timerId !== null;
+
+  //   this.showFinalMessage = false;
+
   //   if (!sameStep || !timerAlreadyRunning) {
   //     this.startTimer();
   //   }
@@ -353,7 +456,9 @@ readonly ex3Options = [
     const sameStep = this.currentStep === nextStep;
     const timerAlreadyRunning = this.timerId !== null;
 
-    this.showFinalMessage = false;
+    if (!this.isSubmitted('ex8')) {
+      this.showFinalMessage = false;
+    }
 
     if (!sameStep || !timerAlreadyRunning) {
       this.startTimer();
@@ -424,7 +529,7 @@ readonly ex3Options = [
     if (response === null || !response.trim()) return;
     const score = Number(response.replace(',', '.'));
     if (!Number.isFinite(score) || score < 0 || score > step.maxScore) { alert('Note invalide.'); return; }
-    
+
     const key = `units.unit6.${step.id}`;
     this.unitData[key] = { ...(this.unitData[key] || {}), score, submitted: true };
     this.aggregateState[step.category] = this.steps.filter(s => s.category === step.category)
