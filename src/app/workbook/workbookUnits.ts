@@ -39,13 +39,13 @@ export const WORKBOOK_UNITS = [
     candidateRoute: '/workbook/unit5',
     sourceDocumentUrl: 'https://firebasestorage.googleapis.com/v0/b/be-on-top-beta.appspot.com/o/admin-docs%2Fworkbook%2Fsupport-source-unit5.docx?alt=media&token=70120924-bb09-4d2b-8841-2949f843f3c4'
   }
-  // ,
-  // {
-  //   id: 'unit6',
-  //   label: 'Raisonnement logique - Niveau fondamental',
-  //   profile: 'Utilisateur élémentaire',
-  //   description: 'Mobiliser les repères de raisonnement logique transversaux utiles en formation, en insertion et en situation professionnelle : repérer une régularité ou une répétition, tirer une conclusion rigoureuse à partir d\'une règle ou d\'un repère, se situer dans l\'espace et suivre un enchaînement ou une procédure cohérente.',
-  //   candidateRoute: '/workbook/unit6',
-  //   sourceDocumentUrl: 'https://firebasestorage.googleapis.com/v0/b/be-on-top-beta.appspot.com/o/admin-docs%2Fworkbook%2Fsupport-source-unit6.docx?alt=media&token=...'
-  // }
+  ,
+  {
+    id: 'unit6',
+    label: 'Raisonnement logique - Niveau fondamental',
+    profile: 'Utilisateur élémentaire',
+    description: 'Mobiliser les repères de raisonnement logique transversaux utiles en formation, en insertion et en situation professionnelle : repérer une régularité ou une répétition, tirer une conclusion rigoureuse à partir d\'une règle ou d\'un repère, se situer dans l\'espace et suivre un enchaînement ou une procédure cohérente.',
+    candidateRoute: '/workbook/unit6',
+    sourceDocumentUrl: 'https://firebasestorage.googleapis.com/v0/b/be-on-top-beta.appspot.com/o/admin-docs%2Fworkbook%2Fsupport-source-unit6.docx?alt=media&token=...'
+  }
 ];

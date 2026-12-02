@@ -88,6 +88,7 @@ export class StudentDetailsComponent implements OnInit, AfterViewInit {
   hasCompletedUnit3 = false; // Flag simplifié pour unité 3 du workbook
   hasCompletedUnit4 = false; // Flag simplifié pour unité 3 du workbook
   hasCompletedUnit5 = false; // Flag simplifié pour unité 3 du workbook
+  hasCompletedUnit6 = false; // Flag simplifié pour unité 3 du workbook
   
 
   private workbookSub!: Subscription;
@@ -184,6 +185,12 @@ export class StudentDetailsComponent implements OnInit, AfterViewInit {
       .subscribe(exists => {
         this.hasCompletedUnit5 = exists;
         console.log('📊 Unité 5 :', this.hasCompletedUnit5);
+      });
+      // Unité 4 (exactement le même pattern)
+    this.service.checkUserUnit6Status(this.studentId)
+      .subscribe(exists => {
+        this.hasCompletedUnit6 = exists;
+        console.log('📊 Unité 6 :', this.hasCompletedUnit6);
       });
 
 
