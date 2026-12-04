@@ -43,7 +43,8 @@ export const WORKBOOK_UNITS = [
     id: 'unit6',
     label: 'Logique - Niveau fondamental',
     profile: 'Utilisateur élémentaire',
-    description: 'Mobiliser un raisonnement logique en formation et en situation professionnelle : repérer une régularité ou une répétition, tirer une conclusion rigoureuse à partir d\'une règle ou d\'un repère, se situer dans l\'espace et suivre une procédure cohérente.',
+    // description: 'Mobiliser un raisonnement logique en formation et en situation professionnelle : repérer une régularité ou une répétition, tirer une conclusion rigoureuse à partir d\'une règle ou d\'un repère, se situer dans l\'espace et suivre une procédure cohérente.',
+    description: 'Appliquer un raisonnement logique et méthodique au quotidien et en situation professionnelle : repérer une régularité ou une répétition, tirer une conclusion rigoureuse à partir de règles simples, se situer dans l\'espace et suivre une procédure cohérente.',
     candidateRoute: '/workbook/unit6',
     sourceDocumentUrl: 'https://firebasestorage.googleapis.com/v0/b/be-on-top-beta.appspot.com/o/admin-docs%2Fworkbook%2Fsupport-source-unit6.docx?alt=media&token=...'
   }
