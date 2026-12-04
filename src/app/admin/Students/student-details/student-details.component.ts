@@ -180,13 +180,13 @@ export class StudentDetailsComponent implements OnInit, AfterViewInit {
         this.hasCompletedUnit4 = exists;
         console.log('📊 Unité 4 :', this.hasCompletedUnit4);
       });
-      // Unité 4 (exactement le même pattern)
+      // Unité 5 (exactement le même pattern)
     this.service.checkUserUnit5Status(this.studentId)
       .subscribe(exists => {
         this.hasCompletedUnit5 = exists;
         console.log('📊 Unité 5 :', this.hasCompletedUnit5);
       });
-      // Unité 4 (exactement le même pattern)
+      // Unité 6 (exactement le même pattern)
     this.service.checkUserUnit6Status(this.studentId)
       .subscribe(exists => {
         this.hasCompletedUnit6 = exists;
