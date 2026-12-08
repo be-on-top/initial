@@ -135,7 +135,8 @@ export class Unit6Component implements OnInit, OnDestroy {
 
   ex8Options = [
     { value: 'today', label: "Elle part aujourd'hui car il n'est que 11 h 30" },
-    { value: 'tomorrow', label: "L'expédition est reportée au lendemain" },
+    // { value: 'tomorrow', label: "L'expédition est reportée au lendemain" },
+    { value: 'tomorrow', label: "L'expédition est différée" },
     { value: 'cancel', label: "La commande est annulée automatiquement" },
     { value: 'call', label: "Il faut appeler le client pour repousser l'horaire" }
   ];
