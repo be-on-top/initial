@@ -19,11 +19,17 @@ export class Unit6Component implements OnInit, OnDestroy {
   profile = this.config?.profile || 'Profil opérationnel';
   description = this.config?.description || 'Évaluer la logique pratique minimale pour comprendre des consignes et suivre un déroulé pédagogique.';
 
+  // readonly categories = [
+  //   'Induction (Séries)',
+  //   'Déduction (Syllogismes)',
+  //   'Visuo-spatial',
+  //   'Algorithmique (Procédural)'
+  // ];
   readonly categories = [
     'Induction (Séries)',
-    'Déduction (Syllogismes)',
+    'Déduction',
     'Visuo-spatial',
-    'Algorithmique (Procédural)'
+    'Algorithmique'
   ];
 
   readonly steps: Step[] = [
@@ -244,8 +250,13 @@ export class Unit6Component implements OnInit, OnDestroy {
     this.saveExercise(0, score);
   }
 
+  // submitEx2(): void {
+  //   const score = this.formEx2.value.answer === 'square' ? this.steps[1].maxScore : 0;
+  //   this.saveExercise(1, score);
+  // }
+  // compte tenu de la refacto visuelle de EX2
   submitEx2(): void {
-    const score = this.formEx2.value.answer === 'square' ? this.steps[1].maxScore : 0;
+    const score = this.formEx2.value.answer === 'circle' ? this.steps[1].maxScore : 0;
     this.saveExercise(1, score);
   }
 
