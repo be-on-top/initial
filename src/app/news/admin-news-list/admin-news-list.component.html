@@ -26,11 +26,19 @@
           Modifier
         </button>
 
-        <button
+        <!-- <button
           class="btn btn-sm btn-danger"
           (click)="delete(n.id!)">
           Supprimer
+        </button> -->
+        <button
+          type="button"
+          class="btn btn-sm btn-danger"
+          [disabled]="true"
+          title="Suppression temporairement désactivée">
+          Supprimer
         </button>
+        
       </div>
 
     </div>
