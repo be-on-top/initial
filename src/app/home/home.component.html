@@ -341,6 +341,16 @@
                 </div>
             </ng-container>
 
+            <ng-container *ngIf="j === groupedTrades.length - 1 && j > 1 && !offline">
+                <div
+                    class="alert w-100 p-4 pe-5 bg-primary alert-dismissible text-white my-4 fade show display-5 text-center">
+                    <button type="button" class="btn-close btn-close-white mt-2" data-bs-dismiss="alert"
+                        aria-label="Fermer le message be-on-top"></button>
+                        <span class="isLargeScreen">Une dernière catégorie à découvrir...</span>
+                    Votre futur métier se cache peut-être ici.
+                </div>
+            </ng-container>
+
             <div class="card pb-0 category mt-3" *ngIf="shouldDisplayCategory(j)">
 
 
@@ -429,14 +439,14 @@
                                 <ng-container *ngIf="user==undefined && !offline && userRole!=='editor'">
                                     <hr>
                                     <div class="d-flex justify-content-end">
-                                    <a role="link"
-                                        aria-label="Avertissement : création de compte pour démarrer un questionnaire"
-                                        [routerLink]="['/login']"
-                                        title="Démarrer le questionnaire pour {{trade.denomination}}" type="button"
-                                        class="btn btn-transparent tooltip-container"
-                                        [attr.data-tooltip]="'Pour démarrer un questionnaire '+ trade.denomination + ' vous devez posséder un compte utilisateur'">
-                                        <i class="bi bi-link text-success" aria-hidden="true"></i>S'identifier pour
-                                        commencer</a>
+                                        <a role="link"
+                                            aria-label="Avertissement : création de compte pour démarrer un questionnaire"
+                                            [routerLink]="['/login']"
+                                            title="Démarrer le questionnaire pour {{trade.denomination}}" type="button"
+                                            class="btn btn-transparent tooltip-container"
+                                            [attr.data-tooltip]="'Pour démarrer un questionnaire '+ trade.denomination + ' vous devez posséder un compte utilisateur'">
+                                            <i class="bi bi-link text-success" aria-hidden="true"></i>S'identifier pour
+                                            commencer</a>
                                     </div>
                                 </ng-container>
                                 <!-- fin partie additionnelle pour utilisateur non authentifié -->
