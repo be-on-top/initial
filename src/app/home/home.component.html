@@ -428,7 +428,7 @@
                                 <!-- partie additionnelle si besoin pour utilisateur non authentifié -->
                                 <ng-container *ngIf="user==undefined && !offline && userRole!=='editor'">
                                     <hr>
-                                    <!-- <div class="d-flex justify-content-end"> -->
+                                    <div class="d-flex justify-content-end">
                                     <a role="link"
                                         aria-label="Avertissement : création de compte pour démarrer un questionnaire"
                                         [routerLink]="['/login']"
@@ -437,7 +437,7 @@
                                         [attr.data-tooltip]="'Pour démarrer un questionnaire '+ trade.denomination + ' vous devez posséder un compte utilisateur'">
                                         <i class="bi bi-link text-success" aria-hidden="true"></i>S'identifier pour
                                         commencer</a>
-                                    <!-- </div> -->
+                                    </div>
                                 </ng-container>
                                 <!-- fin partie additionnelle pour utilisateur non authentifié -->
 
