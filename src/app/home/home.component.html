@@ -292,14 +292,14 @@
     </div>
 
     <!-- <app-punchlines></app-punchlines> -->
-    <ng-container *ngIf="user!==undefined && !isOneQuizzAchieved && !offline">
+    <!-- <ng-container *ngIf="user!==undefined && !isOneQuizzAchieved && !offline">
         <div class="alert w-100 p-4 pe-5 bg-primary alert-dismissible text-white mb-4 fade show display-5 text-center">
             <button type="button" class="btn-close btn-close-white mt-2" data-bs-dismiss="alert"
                 aria-label="Fermer le message be-on-top"></button>
-            <span class="isLargeScreen">Vous ne savez pas encore quoi choisir&nbsp;?</span>
+            <span class="isLargeScreen">Vous ne savez pas quoi choisir&nbsp;?</span>
             Explorez, testez, et laissez vos résultats vous guider&nbsp;!
         </div>
-    </ng-container>
+    </ng-container> -->
 
 
 
@@ -331,7 +331,18 @@
 
         <!-- début boucle dynamique si plusieurs catégories -->
         <div *ngFor="let group of groupedTrades; let j = index">
+            <ng-container *ngIf="j==1 && !offline">
+                <div
+                    class="alert w-100 p-4 pe-5 bg-primary alert-dismissible text-white my-4 fade show display-5 text-center">
+                    <button type="button" class="btn-close btn-close-white mt-2" data-bs-dismiss="alert"
+                        aria-label="Fermer le message be-on-top"></button>
+                    <span class="isLargeScreen">Vous ne savez pas encore quoi choisir&nbsp;?</span>
+                    Explorez, testez, et laissez vos résultats vous guider&nbsp;!
+                </div>
+            </ng-container>
+
             <div class="card pb-0 category mt-3" *ngIf="shouldDisplayCategory(j)">
+
 
                 <!-- Affichage de la catégorie (group[0] contient le nom de la catégorie) -->
                 <div class="card-header">
@@ -383,7 +394,7 @@
                                 <ng-container *ngIf="trade.imageUrl">
                                     <div class="image-container rounded mb-1">
                                         <!-- <a [routerLink]="['/formation', trade.sigle, slugService.generateSlug(trade.denomination)]"  class="text-decoration-none"> -->
-                                        <a [routerLink]="['/formation', trade.sigle]"  class="text-decoration-none">
+                                        <a [routerLink]="['/formation', trade.sigle]" class="text-decoration-none">
 
                                             <img ngOpmizedImage class="img-fluid rounded" [ngSrc]="(i === tradesData.length - 1 && tradesData.length % 2 !== 0 && isLargeScreen)
                                             ? trade.imageUrl.replace('_resized.jpeg', '.jpeg')
@@ -395,18 +406,7 @@
                                     </div>
                                 </ng-container>
 
-                                <!-- si on laisse le css faire la troncature -->
-                                <!-- <div class="card-text pt-2"><a
-                                [routerLink]="['/trade', trade.sigle, slugService.generateSlug(trade.denomination)]"
-                                class="text-decoration-none fs-6">
-                                {{(truncateText(trade.description, 200) )| stripHtml }} </a></div> -->
-                                <!-- <div class="card-text pt-2"><a
-                                        [routerLink]="['/formation', trade.sigle, slugService.generateSlug(trade.denomination)]"
-                                        class="text-decoration-none fs-6"
-                                        [attr.aria-label]="(trade.description | stripHtml | slice:0:220) + '… lire la suite'">
-                                        {{trade.description | stripHtml }} </a></div> -->
-                                <div class="card-text pt-2"><a
-                                        [routerLink]="['/formation', trade.sigle]"
+                                <div class="card-text pt-2"><a [routerLink]="['/formation', trade.sigle]"
                                         class="text-decoration-none fs-6"
                                         [attr.aria-label]="(trade.description | stripHtml | slice:0:220) + '… lire la suite'">
                                         {{trade.description | stripHtml }} </a></div>
@@ -424,6 +424,22 @@
                                             Editer</a>
                                     </button>
                                 </div>
+
+                                <!-- partie additionnelle si besoin pour utilisateur non authentifié -->
+                                <ng-container *ngIf="user==undefined && !offline && userRole!=='editor'">
+                                    <hr>
+                                    <!-- <div class="d-flex justify-content-end"> -->
+                                    <a role="link"
+                                        aria-label="Avertissement : création de compte pour démarrer un questionnaire"
+                                        [routerLink]="['/login']"
+                                        title="Démarrer le questionnaire pour {{trade.denomination}}" type="button"
+                                        class="btn btn-transparent tooltip-container"
+                                        [attr.data-tooltip]="'Pour démarrer un questionnaire '+ trade.denomination + ' vous devez posséder un compte utilisateur'">
+                                        <i class="bi bi-link text-success" aria-hidden="true"></i>S'identifier pour
+                                        commencer</a>
+                                    <!-- </div> -->
+                                </ng-container>
+                                <!-- fin partie additionnelle pour utilisateur non authentifié -->
 
                                 <!-- pour switcher d'un intitulé à un autre selon que studentData.tradeEvaluated && studentData.tradeEvaluated==trade.sigle -->
                                 <ng-container *ngIf="studentData && !offline">
@@ -527,8 +543,7 @@
                                         class="text-decoration-none fs-6"
                                         [attr.aria-label]="(trade.description | stripHtml | slice:0:220) + '… lire la suite'">
                                         {{ trade.description| stripHtml }} </a></div> -->
-                                <div class="card-text pt-2"><a
-                                        [routerLink]="['/formation', trade.sigle]"
+                                <div class="card-text pt-2"><a [routerLink]="['/formation', trade.sigle]"
                                         class="text-decoration-none fs-6"
                                         [attr.aria-label]="(trade.description | stripHtml | slice:0:220) + '… lire la suite'">
                                         {{ trade.description| stripHtml }} </a></div>
