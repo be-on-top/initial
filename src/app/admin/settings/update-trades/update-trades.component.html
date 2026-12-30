@@ -120,8 +120,11 @@
           <input type="text" name="CP{{i+1}}" [ngModel]="total[i]" class="form-control">
 
           <label for="cost_CP{{i+1}}" class="form-label mt-3">Coût horaire de CP{{i+1}}</label>
+          <!-- <input type="number" name="cost_CP{{i+1}}" [ngModel]="trade.costs['cost_CP' + (i+1)]" class="form-control"
+            placeholder="prix horaire en entier"> -->
+          <!-- pour accepter des coûts horaires décimaux dans le formulaire de création des métiers -->
           <input type="number" name="cost_CP{{i+1}}" [ngModel]="trade.costs['cost_CP' + (i+1)]" class="form-control"
-            placeholder="prix horaire en entier">
+            placeholder="côut horaire par compétence" step="0.01">
           <hr>
           <label class="form-label mt-3">Estimation du nombre d'heures pour CP{{i+1}}</label>
           <div class="form-group w-75">
@@ -146,7 +149,7 @@
       <div *ngFor="let item of newTotal, let i = index">
         <label for="CP{{i+minValue}}" class="form-label mt-3">CP{{i+minValue}}</label>
         <input type="text" name="CP{{i+minValue}}" ngModel class="form-control" required minlength="7">
-        <label for="cost_CP{{i+minValue}}" class="form-label mt-3">Coût horaire de CP{{i+minValue}}</label>
+        <label for="cost_CP{{i+minValue}}" class="form-label mt-3" step="0.01">Coût horaire de CP{{i+minValue}}</label>
         <input type="number" name="cost_CP{{i+minValue}}" ngModel class="form-control"
           placeholder="renseigner le prix horaire en entier">
         <hr>

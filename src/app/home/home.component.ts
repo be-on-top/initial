@@ -155,76 +155,83 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
 
-ngOnInit(): void {
-  this.setCanonical();
-  this.titleService.setTitle('Accueil BE-ON-TOP : Evaluation et formations sur-mesure');
+  ngOnInit(): void {
+    this.setCanonical();
+    this.titleService.setTitle('Accueil BE-ON-TOP : Evaluation et formations sur-mesure');
 
-  if (this.offline) {
-    // ... votre code indexedDB (ne changeons rien ici) ...
-    return;
-  }
-
-  this.updateService.checkForUpdates();
-
-  // 1. On lance l'écoute de l'auth en arrière-plan pour les infos élèves
-  onAuthStateChanged(this.auth, (user: any) => {
-    if (user) {
-      this.user = user.uid;
-      this.authService.getCurrentUserInfo().subscribe(userInfo => {
-        this.userRole = userInfo?.role;
-        if (this.userRole === 'student' || this.userRole === '') {
-          this.dataLoading = false;
-          this.studentService.getStudentById(user.uid).subscribe((data) => {
-            this.studentData = data;
-            this.checkIfQuizzAchieved();
-            this.cdr.detectChanges();
-          });
-        }
-      });
+    if (this.offline) {
+      // ... votre code indexedDB (ne changeons rien ici) ...
+      return;
     }
-  });
 
-  // 2. On charge les trades SANS attendre l'auth complexe
-  // On utilise un simple subscribe sur les trades
-  this.settingsService.getTrades().subscribe(data => {
-    
-    // On applique le filtre de sécurité par défaut (true) 
-    // sauf si on sait déjà qu'on est éditeur
-    this.tradesData = (this.userRole !== 'editor') 
-      ? data.filter(item => item.status === true) 
-      : data;
+    this.updateService.checkForUpdates();
 
-    // Vos fonctions de tri/regroupement (Touche à rien ici)
-    this.onSearchCat();
-    this.groupTrades();
-
-    // Chargement des images
-    const imagePromises = this.tradesData.map((trade: any) =>
-      this.settingsService.loadImageReduced(trade.id)
-        .then((url: string) => {
-          trade.imageUrl = url || './assets/images-presentation-metiers-vide.jpg';
-          if (trade.id === this.tradesData[0]?.id) {
-            this.cdr.detectChanges();
+    // 1. On lance l'écoute de l'auth en arrière-plan pour les infos élèves
+    onAuthStateChanged(this.auth, (user: any) => {
+      if (user) {
+        this.user = user.uid;
+        this.authService.getCurrentUserInfo().subscribe(userInfo => {
+          this.userRole = userInfo?.role;
+          this.userRole$.next(this.userRole);
+          if (this.userRole === 'student' || this.userRole === '') {
+            this.dataLoading = false;
+            this.studentService.getStudentById(user.uid).subscribe((data) => {
+              this.studentData = data;
+              this.checkIfQuizzAchieved();
+              this.cdr.detectChanges();
+            });
           }
-        })
-        .catch(() => {
-          trade.imageUrl = './assets/images-presentation-metiers-vide.jpg';
-        })
-    );
-
-    Promise.allSettled(imagePromises).then(() => {
-      this.cdr.detectChanges();
+        });
+      }
     });
 
-    if (this.catGroup?.length) {
-      this.tradesData = this.tradesData.filter(
-        (item: Trade) => !this.catGroup.includes(item)
+    // 2. On charge les trades SANS attendre l'auth complexe
+    // On utilise un simple subscribe sur les trades
+    // this.settingsService.getTrades().subscribe(data => {
+    combineLatest([
+      this.settingsService.getTrades(),
+      this.userRole$.pipe(distinctUntilChanged())
+    ]).pipe(takeUntil(this.destroy$)).subscribe(([data, role]) => {
+
+      // On applique le filtre de sécurité par défaut (true) 
+      // sauf si on sait déjà qu'on est éditeur
+      this.tradesData = (role !== 'editor')
+        ? data.filter(item => item.status === true)
+        : data;
+
+      this.ungroupedTrades = [];
+
+      // Vos fonctions de tri/regroupement (Touche à rien ici)
+      this.onSearchCat();
+      this.groupTrades();
+
+      // Chargement des images
+      const imagePromises = this.tradesData.map((trade: any) =>
+        this.settingsService.loadImageReduced(trade.id)
+          .then((url: string) => {
+            trade.imageUrl = url || './assets/images-presentation-metiers-vide.jpg';
+            if (trade.id === this.tradesData[0]?.id) {
+              this.cdr.detectChanges();
+            }
+          })
+          .catch(() => {
+            trade.imageUrl = './assets/images-presentation-metiers-vide.jpg';
+          })
       );
-    }
-    this.checkScreenSize();
-    this.cdr.detectChanges(); // Sécurité finale pour l'affichage
-  });
-}
+
+      Promise.allSettled(imagePromises).then(() => {
+        this.cdr.detectChanges();
+      });
+
+      if (this.catGroup?.length) {
+        this.tradesData = this.tradesData.filter(
+          (item: Trade) => !this.catGroup.includes(item)
+        );
+      }
+      this.checkScreenSize();
+      this.cdr.detectChanges(); // Sécurité finale pour l'affichage
+    });
+  }
 
 
   showInfo = false;
